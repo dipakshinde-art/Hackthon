@@ -1,4 +1,5 @@
 import * as types from "./hackthon.type";
+import { saveLocalData, getLocalData } from "../util/localstorage";
 const initialState = {
   tasks: [],
   isLoading: false,
@@ -29,6 +30,16 @@ export const Hackthon = (state = initialState, action) => {
         ...state,
         isLoading: false,
         isError: true,
+      };
+    }
+
+    case types.LOGIN_SUCCESS: {
+      saveLocalData("token", payload);
+      return {
+        ...state,
+        isLoading: false,
+        isError: false,
+        isAuth: true,
       };
     }
 

@@ -31,3 +31,19 @@ export const addSubTask = (id, payload) => (dispatch) => {
 };
 
 
+
+export const loginUser = (params) => (dispatch) => {
+  //console.log("login user auth",params);
+  dispatch({ type: types.LOGIN_REQUEST });
+  return axios
+    .post("https://masai-api-mocker.herokuapp.com/auth/login", params)
+    .then((res) => {
+      /*console.log("login user auth",res.data);*/
+      dispatch({ type: types.LOGIN_SUCCESS, payload: res.data.token });
+      return types.LOGIN_SUCCESS;
+    })
+    .catch((err) => {
+      dispatch({ type: types.LOGIN_FAILURE, payload: err });
+      return types.LOGIN_FAILURE;
+    });
+};
